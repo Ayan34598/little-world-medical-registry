@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Пациенты — Маленький мир{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="shell">
+        <div class="page-heading heading-with-action">
+            <div>
+                <span class="eyebrow">Реестр</span>
+                <h1>Пациенты</h1>
+                <p>Поиск выполняется только в пределах разрешенного вам набора данных.</p>
+            </div>
+            {% if can_manage %}<a class="button" href="{% url 'registry:patient-create' %}">Добавить пациента</a>{% endif %}
+        </div>
+
+        <details class="filter-panel" {% if request.GET %}open{% endif %}>
+            <summary><span>Фильтры поиска</span><small>Уточнить результаты</small></summary>
+            <form method="get" class="filter-form">
+                <div class="filter-grid">
+                    {% for field in form %}
+                    <div class="field {% if field.name == 'organization' or field.name == 'diagnosis' %}field-wide{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="filter-actions">
+                    <button class="button" type="submit">Найти</button>
+                    <a class="button button-secondary" href="{% url 'registry:patient-list' %}">Сбросить</a>
+                </div>
+            </form>
+        </details>
+
+        <div class="result-summary">
+            <div><strong>{{ page_obj.paginator.count }}</strong><span> найдено</span></div>
+            <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+        </div>
+
+        {% if page_obj.object_list %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Пациент</th><th>Дата рождения</th><th>Статус</th><th>Место проживания</th><th>Организация</th><th><span class="sr-only">Действия</span></th></tr></thead>
+                <tbody>
+                {% for patient in page_obj %}
+                <tr>
+                    <td data-label="Пациент"><a class="person-link" href="{% url 'registry:patient-detail' patient.id %}"><span class="avatar avatar-small">{{ patient.last_name|first }}{{ patient.first_name|first }}</span><span><strong>{{ patient.full_name }}</strong><small>ИИН {{ patient.masked_iin }}</small></span></a></td>
+                    <td data-label="Дата рождения">{{ patient.date_of_birth|date:"d.m.Y" }}</td>
+                    <td data-label="Статус"><span class="status-pill">{% if patient.is_child %}Ребенок{% else %}Взрослый{% endif %}</span></td>
+                    <td data-label="Место проживания">{{ patient.locality.name }}<small class="cell-note">{{ patient.locality.district.region.name }}</small></td>
+                    <td data-label="Организация">{{ patient.organization.name|default:"Не указана" }}</td>
+                    <td class="cell-action"><a aria-label="Открыть карточку {{ patient.full_name }}" href="{% url 'registry:patient-detail' patient.id %}">→</a></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Страницы результатов">
+            {% if page_obj.has_previous %}<a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">← Назад</a>{% endif %}
+            <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Далее →</a>{% endif %}
+        </nav>
+        {% endif %}
+        {% else %}
+        <div class="empty-state"><strong>Пациенты не найдены</strong><p>Измените фильтры или сбросьте условия поиска.</p></div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

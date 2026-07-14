@@ -1,0 +1,19 @@
+[
+  {"model": "locations.region", "pk": 1, "fields": {"name": "Абайская", "code": null}},
+  {"model": "locations.region", "pk": 2, "fields": {"name": "Акмолинская", "code": null}},
+  {"model": "locations.region", "pk": 3, "fields": {"name": "Актюбинская", "code": null}},
+  {"model": "locations.region", "pk": 4, "fields": {"name": "Алматинская", "code": null}},
+  {"model": "locations.region", "pk": 5, "fields": {"name": "Атырауская", "code": null}},
+  {"model": "locations.region", "pk": 6, "fields": {"name": "Восточно-Казахстанская", "code": null}},
+  {"model": "locations.region", "pk": 7, "fields": {"name": "Жамбылская", "code": null}},
+  {"model": "locations.region", "pk": 8, "fields": {"name": "Жетысуская", "code": null}},
+  {"model": "locations.region", "pk": 9, "fields": {"name": "Западно-Казахстанская", "code": null}},
+  {"model": "locations.region", "pk": 10, "fields": {"name": "Карагандинская", "code": null}},
+  {"model": "locations.region", "pk": 11, "fields": {"name": "Костанайская", "code": null}},
+  {"model": "locations.region", "pk": 12, "fields": {"name": "Кызылординская", "code": null}},
+  {"model": "locations.region", "pk": 13, "fields": {"name": "Мангистауская", "code": null}},
+  {"model": "locations.region", "pk": 14, "fields": {"name": "Павлодарская", "code": null}},
+  {"model": "locations.region", "pk": 15, "fields": {"name": "Северо-Казахстанская", "code": null}},
+  {"model": "locations.region", "pk": 16, "fields": {"name": "Туркестанская", "code": null}},
+  {"model": "locations.region", "pk": 17, "fields": {"name": "Улытауская", "code": null}}
+]

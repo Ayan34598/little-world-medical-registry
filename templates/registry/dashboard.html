@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Обзор реестра — Маленький мир{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="shell">
+        <div class="page-heading heading-with-action">
+            <div>
+                <span class="eyebrow">Рабочее пространство</span>
+                <h1>Здравствуйте, {{ request.user.first_name|default:request.user.username }}</h1>
+                <p>Здесь отображаются только пациенты, к которым у вас есть доступ.</p>
+            </div>
+            {% if can_manage %}<a class="button" href="{% url 'registry:patient-create' %}">Добавить пациента</a>{% endif %}
+        </div>
+
+        <div class="stats-grid">
+            <article class="stat-card stat-primary">
+                <span>Доступно карточек</span>
+                <strong>{{ patients_count }}</strong>
+                <a href="{% url 'registry:patient-list' %}">Открыть реестр <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="stat-card">
+                <span>Безопасность</span>
+                <strong class="stat-word">Доступ защищен</strong>
+                <p>Просмотры и изменения медицинских данных фиксируются.</p>
+            </article>
+            <article class="stat-card">
+                <span>Быстрое действие</span>
+                <strong class="stat-word">Найти пациента</strong>
+                <a href="{% url 'registry:patient-list' %}">Перейти к фильтрам <span aria-hidden="true">→</span></a>
+            </article>
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">Недавние записи</span><h2>Пациенты</h2></div>
+                <a class="text-link" href="{% url 'registry:patient-list' %}">Показать все →</a>
+            </div>
+            {% if recent_patients %}
+            <div class="patient-cards">
+                {% for patient in recent_patients %}
+                <a class="patient-card" href="{% url 'registry:patient-detail' patient.id %}">
+                    <span class="avatar">{{ patient.last_name|first }}{{ patient.first_name|first }}</span>
+                    <span><strong>{{ patient.full_name }}</strong><small>{{ patient.date_of_birth|date:"d.m.Y" }} · {{ patient.locality.name }}</small></span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state"><strong>Доступных карточек пока нет</strong><p>Обратитесь к администратору, если пациент должен быть вам назначен.</p></div>
+            {% endif %}
+        </section>
+    </div>
+</section>
+{% endblock %}

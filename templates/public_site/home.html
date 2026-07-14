@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Фонд «Маленький мир»{% endblock %}
+{% block robots %}index,follow{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="shell hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow">Поддержка семей и медицинских специалистов</span>
+            <h1>Забота, собранная<br>в единую систему</h1>
+            <p>Информационная система помогает фонду безопасно вести реестр, сохранять историю наблюдения и координировать помощь пациентам.</p>
+            <div class="hero-actions">
+                <a class="button" href="{% url 'login' %}">Войти в закрытый реестр</a>
+                <a class="text-link" href="#about">Как работает система <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="trust-row" aria-label="Преимущества системы">
+                <span>Защищенный доступ</span>
+                <span>История наблюдения</span>
+                <span>Удобный поиск</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="care-card">
+                <span class="care-icon">♥</span>
+                <strong>Каждая история важна</strong>
+                <p>Данные помогают организовать поддержку последовательно и ответственно.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="shell">
+        <div class="section-heading">
+            <span class="eyebrow">Возможности</span>
+            <h2>Один реестр — понятная работа команды</h2>
+            <p>Публичная часть фонда отделена от закрытых медицинских данных.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="feature-number">01</span>
+                <h3>Карточка пациента</h3>
+                <p>Контактные сведения, диагнозы, измерения, лечение, реабилитация и документы в хронологическом порядке.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">02</span>
+                <h3>Контролируемый доступ</h3>
+                <p>Врач видит назначенных пациентов, представитель — только связанных детей, каждое обращение журналируется.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">03</span>
+                <h3>Поиск без лишнего</h3>
+                <p>Фильтры по региону, организации и медицинским параметрам с маскированием чувствительных данных.</p>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

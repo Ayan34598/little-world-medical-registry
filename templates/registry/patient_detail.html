@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.full_name }} — Маленький мир{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="{% url 'registry:patient-list' %}">Пациенты</a><span>/</span><span>{{ patient.full_name }}</span></nav>
+        <div class="patient-hero">
+            <div class="patient-title">
+                <span class="avatar avatar-large">{{ patient.last_name|first }}{{ patient.first_name|first }}</span>
+                <div><span class="eyebrow">Карточка пациента</span><h1>{{ patient.full_name }}</h1><p>{{ patient.get_gender_display }} · {{ patient.age }} лет · ИИН {{ patient.masked_iin }}</p></div>
+            </div>
+            {% if can_manage %}<a class="button button-secondary" href="{% url 'registry:patient-update' patient.id %}">Редактировать</a>{% endif %}
+        </div>
+
+        <div class="detail-layout">
+            <aside class="profile-card">
+                <h2>Основные данные</h2>
+                <dl class="definition-list">
+                    <div><dt>Дата рождения</dt><dd>{{ patient.date_of_birth|date:"d.m.Y" }}</dd></div>
+                    <div><dt>Телефон</dt><dd>{{ patient.phone|default:"Не указан" }}</dd></div>
+                    <div><dt>Email</dt><dd>{{ patient.email|default:"Не указан" }}</dd></div>
+                    <div><dt>Населенный пункт</dt><dd>{{ patient.locality.name }}</dd></div>
+                    <div><dt>Район и область</dt><dd>{{ patient.locality.district.name }}, {{ patient.locality.district.region.name }}</dd></div>
+                    <div><dt>Организация</dt><dd>{{ patient.organization.name|default:"Не указана" }}</dd></div>
+                    <div><dt>Статус карточки</dt><dd><span class="status-pill">{{ patient.get_status_display }}</span></dd></div>
+                </dl>
+            </aside>
+
+            <div class="detail-content">
+                <section class="panel detail-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">Медицинская история</span><h2>Диагнозы</h2></div></div>
+                    {% with records=patient.diagnosis_records.all %}
+                    {% if records %}<div class="timeline">{% for record in records %}<article><span class="timeline-dot"></span><div><strong>{{ record.diagnosis }}</strong><p>{{ record.diagnosed_at|date:"d.m.Y" }} · {{ record.get_status_display }}</p>{% if record.note %}<small>{{ record.note }}</small>{% endif %}</div></article>{% endfor %}</div>{% else %}<p class="muted">Диагнозы пока не добавлены.</p>{% endif %}
+                    {% endwith %}
+                </section>
+
+                <section class="panel detail-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">Динамика</span><h2>Измерения</h2></div></div>
+                    {% with measurements=patient.measurements.all %}
+                    {% if measurements %}<div class="metric-grid">{% for item in measurements|slice:":6" %}<div class="metric"><span>{{ item.measured_at|date:"d.m.Y" }}</span><strong>{{ item.height_cm }} см</strong>{% if item.weight_kg %}<small>{{ item.weight_kg }} кг</small>{% endif %}</div>{% endfor %}</div>{% else %}<p class="muted">Измерения пока не добавлены.</p>{% endif %}
+                    {% endwith %}
+                </section>
+
+                <div class="two-column-panels">
+                    <section class="panel detail-panel"><div class="panel-heading"><h2>Реабилитация</h2></div>{% with episodes=patient.rehabilitation_episodes.all %}{% if episodes %}<ul class="clean-list">{% for episode in episodes %}<li><strong>{{ episode.center.name }}</strong><span>{{ episode.start_date|date:"d.m.Y" }}{% if episode.end_date %} — {{ episode.end_date|date:"d.m.Y" }}{% endif %}</span></li>{% endfor %}</ul>{% else %}<p class="muted">Записей нет.</p>{% endif %}{% endwith %}</section>
+                    <section class="panel detail-panel"><div class="panel-heading"><h2>Восоритид</h2></div>{% with courses=patient.vosoritide_courses.all %}{% if courses %}<ul class="clean-list">{% for course in courses %}<li><strong>{{ course.get_status_display }}</strong><span>с {{ course.start_date|date:"d.m.Y" }}</span></li>{% endfor %}</ul>{% else %}<p class="muted">Курсы не добавлены.</p>{% endif %}{% endwith %}</section>
+                </div>
+
+                <section class="panel detail-panel">
+                    <div class="panel-heading"><div><span class="eyebrow">Приватные файлы</span><h2>Документы</h2></div></div>
+                    {% with documents=patient.documents.all %}
+                    {% if documents %}<ul class="document-list">{% for document in documents %}<li><span class="doc-icon">PDF</span><span><strong>{{ document.title }}</strong><small>{{ document.get_kind_display }} · {{ document.uploaded_at|date:"d.m.Y" }}</small></span>{% if document.scan_status == "clean" %}<a href="{% url 'registry:document-download' document.id %}">Скачать</a>{% else %}<span class="status-pill">{{ document.get_scan_status_display }}</span>{% endif %}</li>{% endfor %}</ul>{% else %}<p class="muted">Документы пока не загружены.</p>{% endif %}
+                    {% endwith %}
+                </section>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

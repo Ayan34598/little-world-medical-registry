@@ -1,0 +1,78 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="{% block robots %}noindex,nofollow{% endblock %}">
+    <title>{% block title %}Маленький мир{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a class="brand" href="{% url 'public_site:home' %}" aria-label="Маленький мир — главная">
+            <span class="brand-mark" aria-hidden="true">м</span>
+            <span>
+                <strong>Маленький мир</strong>
+                <small>Медицинский реестр фонда</small>
+            </span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'registry:dashboard' %}">Обзор</a>
+                <a href="{% url 'registry:patient-list' %}">Пациенты</a>
+                {% if request.user.is_staff %}<a class="nav-admin" href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+                <form method="post" action="{% url 'logout' %}" class="nav-form">
+                    {% csrf_token %}
+                    <button class="nav-button" type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="#about">О фонде</a>
+                <a class="button button-small" href="{% url 'login' %}">Войти в реестр</a>
+            {% endif %}
+        </nav>
+        <details class="mobile-menu">
+            <summary>Меню</summary>
+            <div>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'registry:dashboard' %}">Обзор</a>
+                    <a href="{% url 'registry:patient-list' %}">Пациенты</a>
+                    {% if request.user.is_staff %}<a href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="#about">О фонде</a>
+                    <a href="{% url 'login' %}">Войти в реестр</a>
+                {% endif %}
+            </div>
+        </details>
+    </div>
+</header>
+
+{% if messages %}
+<div class="shell messages" aria-live="polite">
+    {% for message in messages %}
+        <div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main id="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="shell footer-inner">
+        <div>
+            <strong>Общественный фонд «Маленький мир»</strong>
+            <p>Закрытый реестр предназначен только для уполномоченных пользователей.</p>
+        </div>
+        <span>© {% now "Y" %}</span>
+    </div>
+</footer>
+</body>
+</html>

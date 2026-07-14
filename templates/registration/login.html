@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Вход в реестр — Маленький мир{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="auth-heading">
+            <span class="eyebrow">Закрытая система</span>
+            <h1>Вход в реестр</h1>
+            <p>Используйте учетную запись, выданную администратором фонда.</p>
+        </div>
+        {% if form.errors %}
+            <div class="form-alert" role="alert">Проверьте имя пользователя и пароль.</div>
+        {% endif %}
+        {% if next and request.user.is_authenticated %}
+            <div class="form-alert" role="alert">У вашей учетной записи нет доступа к этой странице.</div>
+        {% endif %}
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            <div class="field">
+                <label for="{{ form.username.id_for_label }}">Имя пользователя</label>
+                <input class="form-control" type="text" name="username" autofocus autocomplete="username" required id="{{ form.username.id_for_label }}">
+            </div>
+            <div class="field">
+                <label for="{{ form.password.id_for_label }}">Пароль</label>
+                <input class="form-control" type="password" name="password" autocomplete="current-password" required id="{{ form.password.id_for_label }}">
+            </div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="button button-wide" type="submit">Войти</button>
+        </form>
+        <p class="auth-note">Если доступ утерян, обратитесь к администратору фонда. Не передавайте пароль другим людям.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "create" %}Новый пациент{% else %}Редактирование{% endif %} — Маленький мир{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="shell form-shell">
+        <nav class="breadcrumbs"><a href="{% url 'registry:patient-list' %}">Пациенты</a><span>/</span><span>{% if mode == "create" %}Новая карточка{% else %}Редактирование{% endif %}</span></nav>
+        <div class="page-heading"><span class="eyebrow">Персональные данные</span><h1>{% if mode == "create" %}Новый пациент{% else %}Редактирование карточки{% endif %}</h1><p>Заполняйте только необходимые и подтвержденные сведения.</p></div>
+        <form method="post" class="panel record-form" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-alert">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="form-grid">
+                {% for field in form %}
+                <div class="field {% if field.name == 'organization' or field.name == 'locality' %}field-wide{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
+                    {{ field }}
+                    {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions"><a class="button button-secondary" href="{% if patient %}{% url 'registry:patient-detail' patient.id %}{% else %}{% url 'registry:patient-list' %}{% endif %}">Отмена</a><button class="button" type="submit">Сохранить карточку</button></div>
+        </form>
+    </div>
+</section>
+{% endblock %}
